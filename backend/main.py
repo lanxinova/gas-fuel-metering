@@ -16,6 +16,7 @@ from .routers import auth as auth_router
 from .routers import dashboard as dashboard_router
 from .routers import gas_sources as gas_sources_router
 from .routers import gc_analyzers as gc_analyzers_router
+from .routers import integration as integration_router
 from .routers import metering_stations as metering_stations_router
 from .routers import readings as readings_router
 from .routers import reconciliation as reconciliation_router
@@ -79,6 +80,7 @@ app.include_router(reconciliation_router.router)
 app.include_router(alerts_router.router)
 app.include_router(upload_router.router)
 app.include_router(dashboard_router.router)
+app.include_router(integration_router.router)
 
 
 @app.get("/health", tags=["meta"])
