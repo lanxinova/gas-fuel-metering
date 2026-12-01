@@ -192,6 +192,85 @@ export interface MeteringReading {
 export const listMeteringReadings = (params: Record<string, any> = {}) =>
   http.get<PagedResult<MeteringReading>>("/readings/metering", { params }).then((r) => r.data);
 
+export interface GCReading {
+  id: number;
+  gc_id: number;
+  station_id: number | null;
+  ts: string;
+  ch4_pct: number;
+  hhv_mj_nm3: number;
+  lhv_mj_nm3: number;
+  wobbe_mj_nm3: number;
+  density_kg_nm3: number;
+  validity: string;
+}
+
+export const listGCReadings = (params: Record<string, any> = {}) =>
+  http.get<PagedResult<GCReading>>("/readings/gc", { params }).then((r) => r.data);
+
+// ------------------------------ 跨系统血缘导出 (PP-140 / PP-143) ------------------------------
+export interface GasLineageExportEnvelope {
+  schema_version: string;
+  source_system: string;
+  source_instance: string;
+  station_code: string;
+  station_name: string;
+  gas_source_code: string | null;
+  gc_analyzer_code: string;
+  metering_reading_id: number;
+  gc_reading_id: number;
+  metering_ts_utc: string;
+  gc_ts_utc: string;
+  time_gap_seconds: number;
+  operator_timezone: string;
+  time_evidence: string;
+  reference_condition: {
+    reference_temp_c: number;
+    reference_pressure_kpa: number;
+    combustion_ref_temp_c: number;
+    humidity_basis: string;
+    standard_code: string;
+  };
+  metering: {
+    actual_volume_rate_m3h: number;
+    normal_volume_rate_nm3h: number;
+    absolute_pressure_kpa: number;
+    temperature_c: number;
+    source: string;
+    validity: string;
+  };
+  gas_quality: {
+    lhv_mj_nm3: number;
+    lhv_kj_nm3: number;
+    hhv_mj_nm3: number;
+    hhv_kj_nm3: number;
+    wobbe_mj_nm3: number;
+    wobbe_kj_nm3: number;
+    density_kg_nm3: number;
+    ch4_pct: number;
+    validity: string;
+  };
+  thermal_input_mw: number;
+  calibration_snapshots: {
+    metering_station: { verified_until_utc: string | null; status: string };
+    gc_analyzer: { verified_until_utc: string | null; status: string };
+  };
+  boundary_notice: {
+    is_simulated_or_offline_export: boolean;
+    not_dcs_custody_settlement: boolean;
+    note: string;
+  };
+  content_sha256: string;
+}
+
+export const exportFuelLineage = (params: {
+  metering_reading_id: number;
+  gc_reading_id: number;
+  operator_timezone: string;
+  time_evidence: string;
+  max_time_gap_minutes?: number;
+}) => http.get<GasLineageExportEnvelope>("/integration/fuel-lineage/export", { params }).then((r) => r.data);
+
 // ------------------------------ 上传 ------------------------------
 export interface UploadResponse {
   total: number;
