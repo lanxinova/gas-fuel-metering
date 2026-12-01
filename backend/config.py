@@ -10,6 +10,7 @@ class Settings(BaseSettings):
     model_config = SettingsConfigDict(env_file=".env", env_file_encoding="utf-8", extra="ignore")
 
     app_name: str = "gas-fuel-metering"
+    source_instance: str = "gas-fuel-metering-local"
     app_port: int = 8010
 
     jwt_secret: str = "dev-only-change-me"

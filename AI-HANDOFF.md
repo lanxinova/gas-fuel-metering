@@ -16,6 +16,8 @@
 - [backend/routers/gc_analyzers.py](backend/routers/gc_analyzers.py)
 - [backend/routers/reconciliation.py](backend/routers/reconciliation.py)
 - [backend/services/metering_quality.py](backend/services/metering_quality.py)
+- [backend/services/fuel_lineage_export.py](backend/services/fuel_lineage_export.py)
+- [backend/routers/integration.py](backend/routers/integration.py)
 - [backend/services/integration_client.py](backend/services/integration_client.py)
 
 ## 改动时优先核查
