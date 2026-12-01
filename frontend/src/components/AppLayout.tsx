@@ -20,6 +20,7 @@ const MENU = [
   { key: "/stations", icon: <ExperimentOutlined />, label: "计量站" },
   { key: "/gcs", icon: <ExperimentOutlined />, label: "色谱仪" },
   { key: "/reconciliation", icon: <BarChartOutlined />, label: "对账中心" },
+  { key: "/lineage-export", icon: <ApiOutlined />, label: "血缘导出" },
   { key: "/alerts", icon: <AlertOutlined />, label: "告警中心" },
   { key: "/users", icon: <TeamOutlined />, label: "用户管理", admin: true },
 ];

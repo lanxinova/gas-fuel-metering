@@ -8,6 +8,7 @@ import StationsPage from "./pages/StationsPage";
 import GCsPage from "./pages/GCsPage";
 import ReconciliationPage from "./pages/ReconciliationPage";
 import AlertsPage from "./pages/AlertsPage";
+import LineageExportPage from "./pages/LineageExportPage";
 import UsersPage from "./pages/UsersPage";
 
 export default function App() {
@@ -23,6 +24,7 @@ export default function App() {
             <Route path="/stations" element={<StationsPage />} />
             <Route path="/gcs" element={<GCsPage />} />
             <Route path="/reconciliation" element={<ReconciliationPage />} />
+            <Route path="/lineage-export" element={<LineageExportPage />} />
             <Route path="/alerts" element={<AlertsPage />} />
             <Route path="/users" element={<UsersPage />} />
           </Route>

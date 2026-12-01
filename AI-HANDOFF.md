@@ -19,6 +19,7 @@
 - [backend/services/fuel_lineage_export.py](backend/services/fuel_lineage_export.py)
 - [backend/routers/integration.py](backend/routers/integration.py)
 - [backend/services/integration_client.py](backend/services/integration_client.py)
+- [frontend/src/pages/LineageExportPage.tsx](frontend/src/pages/LineageExportPage.tsx)
 
 ## 改动时优先核查
 
