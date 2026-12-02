@@ -13,6 +13,7 @@ from ..models.gc_readings import GCReading
 from ..models.metering_readings import MeteringReading
 from ..models.metering_stations import MeteringStation
 from ..models.users import User
+from ..services.integration_client import fetch_turbine_output
 from ..services.fuel_lineage_export import build_fuel_lineage_export
 
 router = APIRouter(prefix="/api/integration", tags=["integration"])
@@ -78,3 +79,11 @@ def export_fuel_lineage(
         raise HTTPException(status_code=status.HTTP_409_CONFLICT, detail=str(exc)) from exc
     except ValueError as exc:
         raise HTTPException(status_code=status.HTTP_422_UNPROCESSABLE_ENTITY, detail=str(exc)) from exc
+
+
+@router.get("/turbine-output")
+def read_turbine_output(_: Annotated[None, Depends(_require_user_or_secret)]) -> dict:
+    output = fetch_turbine_output()
+    if not isinstance(output, dict) or not isinstance(output.get("turbines"), list):
+        raise HTTPException(status.HTTP_502_BAD_GATEWAY, "燃机出力回读失败")
+    return output
