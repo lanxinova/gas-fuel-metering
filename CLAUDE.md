@@ -135,7 +135,7 @@ gas-fuel-metering/
 
 | 目标系统 | 调用方向 | 路径 | 用途 |
 |---|---|---|---|
-| gas-turbine-performance | OUT | `GET /api/integration/turbine-output` | 拉燃机出力算热效率 |
+| gas-turbine-performance | OUT | `GET /api/v1/integration/turbine-output` | 拉燃机出力算热效率 |
 | fuel-procurement | OUT | `GET /api/integration/gas-contract` | 拉气源合同基准 |
 | fuel-procurement | OUT | `POST /api/webhook/gas-delivered` | 月度计量回写 |
 | equipment-inspection | OUT | `GET /api/integration/equipment-health` | 拉计量设备点检状态 |

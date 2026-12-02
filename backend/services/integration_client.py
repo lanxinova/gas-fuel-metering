@@ -77,7 +77,7 @@ def _post(url: str, body: dict[str, Any]) -> dict[str, Any] | None:
 def fetch_turbine_output() -> dict[str, Any] | None:
     """gas-turbine-performance：拉燃机实时出力，算热效率用。"""
     base = get_settings().gas_turbine_base.rstrip("/")
-    return _get(f"{base}/api/integration/turbine-output")
+    return _get(f"{base}/api/v1/integration/turbine-output")
 
 
 def fetch_gas_contract(source_code: str) -> dict[str, Any] | None:

@@ -177,7 +177,7 @@ Q_n = Q_w × (P_w / P_n) × (T_n / T_w) × (Z_n / Z_w)
 
 | 谁调谁 | 方法 | 路径 | 用途 |
 |---|---|---|---|
-| 本系统 → gas-turbine-performance | GET | `/api/integration/turbine-output?ts=` | 拉燃机实时出力，算热效率 |
+| 本系统 → gas-turbine-performance | GET | `/api/v1/integration/turbine-output` | 拉燃机实时出力，算热效率 |
 | 本系统 → fuel-procurement | GET | `/api/integration/gas-contract?contract_no=` | 拉气源合同基准（合同热值、单价机制） |
 | 本系统 → equipment-inspection | GET | `/api/integration/equipment-health?equipment_no=` | 拉计量设备点检状态、检定到期日 |
 | emission-monitoring → 本系统 | GET | `/api/integration/gas-composition?ts=` | 拉天然气组分，用于 NOx 预测 |
@@ -376,7 +376,7 @@ docker compose up -d --build
 
 | 目标系统 | 方向 | 路径 | 用途 |
 |---|---|---|---|
-| gas-turbine-performance | OUT GET | `/api/integration/turbine-output` | 拉燃机出力算热效率 |
+| gas-turbine-performance | OUT GET | `/api/v1/integration/turbine-output` | 拉燃机出力算热效率 |
 | fuel-procurement | OUT GET | `/api/integration/gas-contract` | 拉气源合同基准 |
 | fuel-procurement | OUT POST | `/api/webhook/gas-delivered` | 月度计量回写 |
 | equipment-inspection | OUT GET | `/api/integration/equipment-health` | 拉计量设备点检状态 |
