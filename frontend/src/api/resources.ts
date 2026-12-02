@@ -269,7 +269,7 @@ export const exportFuelLineage = (params: {
   operator_timezone: string;
   time_evidence: string;
   max_time_gap_minutes?: number;
-}) => http.get<GasLineageExportEnvelope>("/integration/fuel-lineage/export", { params }).then((r) => r.data);
+}) => http.get<string>("/integration/fuel-lineage/export", { params, responseType: "text", transformResponse: [(text) => text] }).then((r) => r.data);
 
 // ------------------------------ 上传 ------------------------------
 export interface UploadResponse {

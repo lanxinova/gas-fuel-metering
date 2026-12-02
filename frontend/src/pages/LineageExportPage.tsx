@@ -15,6 +15,7 @@ import {
   message,
 } from "antd";
 import { CopyOutlined, ExportOutlined, ReloadOutlined, SafetyCertificateOutlined } from "@ant-design/icons";
+import { http } from "../api/client";
 import dayjs from "dayjs";
 import { useEffect, useState } from "react";
 import {
@@ -40,6 +41,21 @@ export default function LineageExportPage() {
   const [exporting, setExporting] = useState(false);
   const [errorMsg, setErrorMsg] = useState<string | null>(null);
   const [envelope, setEnvelope] = useState<GasLineageExportEnvelope | null>(null);
+
+  const [rawExport, setRawExport] = useState("");
+  const [turbineOutput, setTurbineOutput] = useState<Array<{ gas_turbine_code: string; measured_power_mw: number | null; latest_calc_time: string | null }>>([]);
+  const [readError, setReadError] = useState("");
+  const readOutput = async () => {
+    setTurbineOutput([]);
+    setReadError("");
+    try {
+      const response = await http.get("/integration/turbine-output");
+      setTurbineOutput(response.data.turbines);
+      if (!response.data.turbines.length) setReadError("燃机系统尚无机组记录");
+    } catch {
+      setReadError("出力回读失败，请检查燃机连接与服务间鉴权。");
+    }
+  };
 
   const loadCandidates = async () => {
     setLoading(true);
@@ -78,7 +94,8 @@ export default function LineageExportPage() {
         time_evidence: timeEvidence.trim(),
         max_time_gap_minutes: maxGapMin,
       });
-      setEnvelope(data);
+      setEnvelope(JSON.parse(data));
+      setRawExport(data);
       message.success("已生成带 SHA-256 摘要的 gas-metering-lineage/v1 血缘载荷");
     } catch (err: any) {
       const detail = err?.response?.data?.detail || "血缘导出被拦截";
@@ -92,7 +109,7 @@ export default function LineageExportPage() {
   const handleCopyJson = async () => {
     if (!envelope) return;
     try {
-      await navigator.clipboard.writeText(JSON.stringify(envelope, null, 2));
+      await navigator.clipboard.writeText(rawExport);
       message.success("已复制规范 JSON 血缘载荷，可直接粘贴到燃机性能系统“血缘试算”页");
     } catch {
       message.warning("浏览器不支持剪贴板写入，请直接从下方文本框手动复制");
@@ -174,6 +191,12 @@ export default function LineageExportPage() {
         )}
       </Card>
 
+      <Card title="燃机出力回读" extra={<Button onClick={readOutput}>读取最新出力</Button>}>
+        {readError && <Alert type="warning" message={readError} />}
+        {turbineOutput.map((row) => <p key={row.gas_turbine_code}>
+          {row.gas_turbine_code} · {row.measured_power_mw === null ? "暂无性能计算记录" : row.measured_power_mw + " MW"} {row.latest_calc_time}
+        </p>)}
+      </Card>
       {envelope && (
         <Card
           title={(
@@ -218,7 +241,7 @@ export default function LineageExportPage() {
               readOnly
               rows={10}
               style={{ fontFamily: "monospace", fontSize: 12 }}
-              value={JSON.stringify(envelope, null, 2)}
+              value={rawExport}
             />
           </Space>
         </Card>
